@@ -361,6 +361,25 @@ function Get-ProjectEntry {
         LastUpdate = $lastUpdate
     }
 
+    # The V2 package is published from its own branch. Stable sync must not promote it or drop the opt-in.
+    if ($internalName -eq "BossMod" -and $null -ne $ExistingEntry -and
+        $ExistingEntry.PSObject.Properties.Name -contains "TestingAssemblyVersion" -and
+        [version]$ExistingEntry.TestingAssemblyVersion -gt [version]$version) {
+        $testingPath = Join-Path $outputPluginDir "testing.zip"
+        if (Test-Path -LiteralPath $testingPath -PathType Leaf) {
+            $testing = Read-ZipManifest -ZipPath $testingPath -InternalName $internalName
+            if ($null -ne $testing -and $testing.InternalName -eq $internalName -and
+                $testing.AssemblyVersion -eq $ExistingEntry.TestingAssemblyVersion) {
+                $entry["TestingAssemblyVersion"] = [string]$testing.AssemblyVersion
+                $entry["TestingDalamudApiLevel"] = [int]$testing.DalamudApiLevel
+                $entry["DownloadLinkTesting"] = "{0}/plugins/{1}/testing.zip" -f $BaseUrl, $internalName
+                if ($ExistingEntry.PSObject.Properties.Name -contains "TestingChangelog") {
+                    $entry["TestingChangelog"] = [string]$ExistingEntry.TestingChangelog
+                }
+            }
+        }
+    }
+
     if ($manifest.PSObject.Properties.Name -contains "CategoryTags" -and $manifest.CategoryTags) {
         $entry["CategoryTags"] = @($manifest.CategoryTags)
     }
