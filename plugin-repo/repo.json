@@ -58,10 +58,10 @@
         "DownloadLinkInstall":  "https://raw.githubusercontent.com/SumomoAkihime/dalamud-plugin-repo/master/plugin-repo/plugins/BossMod/latest.zip",
         "DownloadLinkUpdate":  "https://raw.githubusercontent.com/SumomoAkihime/dalamud-plugin-repo/master/plugin-repo/plugins/BossMod/latest.zip",
         "LastUpdate":  1797512858,
-        "TestingAssemblyVersion":  "7.5.8.3501",
+        "TestingAssemblyVersion":  "7.5.8.3502",
         "TestingDalamudApiLevel":  15,
         "DownloadLinkTesting":  "https://raw.githubusercontent.com/SumomoAkihime/dalamud-plugin-repo/master/plugin-repo/plugins/BossMod/testing.zip",
-        "TestingChangelog":  "Fusion V2 测试版，基于 Reborn 7.5.8.35。恢复原版职业循环、自动移动、AutoDuty 联动和本地雷达。首次切换前请备份 BossMod 配置、预设和计划。关闭测试订阅不会自动还原配置。",
+        "TestingChangelog":  "Fusion V2 测试版。修复预设按钮不显示选中状态的问题。启用的预设显示为实心按钮，可同时显示多项；全部禁用时高亮禁用按钮。首次从稳定版切换前请备份配置、预设和计划。",
         "ImageUrls":  [
                           "https://raw.githubusercontent.com/SumomoAkihime/ffxiv_bossmod/master/Data/image1.png",
                           "https://raw.githubusercontent.com/SumomoAkihime/ffxiv_bossmod/master/Data/image2.png",
